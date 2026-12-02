@@ -26,6 +26,7 @@ jobs:
         run: node build.js
         env:
           SITE_ORIGIN: https://sivagiriashram.com
+          RELATIVE: "1"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
