@@ -130,8 +130,7 @@ button, .chip, .pill, .btn, .iconbtn, .tab { -webkit-user-select: none; user-sel
 
 .site-head {
   border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: var(--bg);
   position: sticky; top: 0; z-index: 40;
   padding-top: env(safe-area-inset-top);
 }
@@ -145,7 +144,7 @@ button, .chip, .pill, .btn, .iconbtn, .tab { -webkit-user-select: none; user-sel
 .brand__ml { font-family: var(--mal); font-size: 12.5px; color: var(--fg-3); }
 
 .nav { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 15px; font-weight: 500; }
-.nav a { padding: 12px 0; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 160ms var(--ease-out); }
+.nav a { padding: 12px 0; text-decoration: none; border-bottom: 2px solid transparent; }
 .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
 
 .head-tools { display: flex; align-items: center; gap: 8px; }
@@ -223,8 +222,11 @@ button, .chip, .pill, .btn, .iconbtn, .tab { -webkit-user-select: none; user-sel
   .hero2__saying span > i { animation: rise 900ms var(--ease-out) both; }
   .hero2__saying span:nth-child(2) > i { animation-delay: 100ms; }
   .hero2__saying span:nth-child(3) > i { animation-delay: 190ms; }
-  .hero2__en, .hero2__side { animation: fadeup 700ms var(--ease-out) 420ms both; }
+  .hero2__en, .hero2__side { animation: fadeup 600ms var(--ease-out) 300ms both; }
   .hero2__oct { animation: fadein 1400ms var(--ease-out) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero2__saying span > i, .hero2__en, .hero2__side, .hero2__oct { animation: fadein 300ms ease-out both; }
 }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes fadeup { from { opacity: 0; transform: translateY(10px); } }
@@ -512,7 +514,7 @@ input, textarea, select { font-size: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; }
 }
 
 @media print {
