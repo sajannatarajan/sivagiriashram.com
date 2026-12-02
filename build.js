@@ -25,6 +25,7 @@ const timeline = read('timeline.json');
 const places = read('places.json');
 const lessons = read('lessons.json');
 const library = read('library.json');
+const videoMap = read('videos.json').videos;
 
 /* ---------- helpers ---------- */
 
@@ -94,10 +95,44 @@ const hasAudio = (w) => w.audio && w.audio.length > 0;
 
 /* ---------- shell ---------- */
 
-const ICON = `<svg class="brand__mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
-<circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
-<circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
-<circle cx="20" cy="20" r="4" fill="currentColor"/></svg>`;
+const OCT = (r, c = 50) => {
+  const k = Math.tan(Math.PI / 8), a = r * k, b = r;
+  const pts = [[-a, -b], [a, -b], [b, -a], [b, a], [a, b], [-a, b], [-b, a], [-b, -a]];
+  return 'M' + pts.map(([x, y]) => (c + x).toFixed(2) + ' ' + (c + y).toFixed(2)).join(' L') + ' Z';
+};
+const octSvg = (cls) => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${OCT(48)}"/><path d="${OCT(36)}"/><path d="${OCT(24)}"/><path d="${OCT(12)}"/></svg>`;
+
+const ICON = `<svg class="brand__mark" width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
+<path d="${OCT(46)}" fill="none" stroke="currentColor" stroke-width="5"/>
+<path d="${OCT(28)}" class="m-in" fill="none" stroke-width="5"/>
+<circle cx="50" cy="50" r="8" fill="currentColor"/></svg>`;
+
+/* Pages other than the home page open on a deep-lagoon head with the octagon motif. */
+const pageHead = (crumb, eyebrow, titleHtml, ledeHtml = '', extra = '') => `
+<header class="pagehead">${octSvg('pagehead__oct')}
+<div class="wrap">
+<div class="crumbs">${crumb}</div>
+${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}
+<h1>${titleHtml}</h1>
+${ledeHtml ? `<p>${ledeHtml}</p>` : ''}${extra}
+</div>
+</header>`;
+
+/* Click-to-load video. Nothing from YouTube loads until the visitor presses play. */
+function videoBlock(w) {
+  const vs = videoMap[w.id];
+  if (!vs || !vs.length) return '';
+  return `<section class="wrap" style="padding-bottom:34px">
+<h2 style="font-size:1.6rem; margin-bottom:14px">${bi('Watch', 'കാണുക')}</h2>
+<div class="vids">
+${vs.map((v) => `<div class="vid" data-id="${esc(v.id)}">
+<div class="vid__frame"><a class="vid__play" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener noreferrer" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg)" aria-label="Play video: ${esc(w.titleEn)}"><span class="vid__icon"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3 L19 11 L5 19 Z"/></svg></span></a></div>
+<p class="vid__cap">${v.k === 'c' ? 'Commentary' : 'Video'}</p>
+</div>`).join('\n')}
+</div>
+<p class="small muted" style="margin-top:12px">Videos are from the Gurudeva Kudumbam YouTube channel and play from YouTube. They were matched to this work by title, so check that each one is the right piece.</p>
+</section>`;
+}
 
 const NAV = [
   ['/life/', 'Life', 'ജീവിതം'],
@@ -113,7 +148,7 @@ function head(title, desc, url, extraCss = '') {
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(SITE.origin + url)}">
@@ -121,12 +156,14 @@ function head(title, desc, url, extraCss = '') {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(SITE.origin + url)}">
-<meta name="theme-color" content="#0F2E2B">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#173F3C">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1A15">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&family=Noto+Serif+Malayalam:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Libre+Caslon+Display&family=Noto+Serif+Malayalam:wght@500;700&family=Noto+Sans+Malayalam:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">${extraCss}
 </head>
 <body>
@@ -210,28 +247,26 @@ function buildHome() {
   ];
 
   const body = `
-<section class="wrap hero">
-<div class="hero__text">
+<section class="hero2">
+${octSvg('hero2__oct')}
+<div class="wrap hero2__in">
+<div>
 <div class="eyebrow">1856 – 1928 · Chempazhanthy to Varkala</div>
-<h1>${bi('Everything the Guru gave us, in one place.', 'ഗുരു നൽകിയതെല്ലാം ഒരിടത്ത്.')}</h1>
-<p class="hero__lede">${bi('His works with their meanings, recordings as they are made, lessons for every age, and the places that keep his memory.', 'കൃതികളും അവയുടെ അർഥവും, ലഭ്യമാകുന്ന മുറയ്ക്ക് ശബ്ദരേഖകൾ, എല്ലാ പ്രായക്കാർക്കുമുള്ള പാഠങ്ങൾ, ഓർമ നിലനിർത്തുന്ന സ്ഥലങ്ങൾ.')}</p>
-<div class="hero__actions">
+<h1 class="hero2__saying" lang="ml" aria-label="ഒരു ജാതി ഒരു മതം ഒരു ദൈവം മനുഷ്യന്"><span><i>ഒരു ജാതി</i></span><span><i>ഒരു മതം</i></span><span><i>ഒരു ദൈവം മനുഷ്യന്</i></span></h1>
+<p class="hero2__en">One caste, one religion, one god for humankind.</p>
+</div>
+<div class="hero2__side">
+<p class="hero2__lede">${bi('The works of Sree Narayana Guru with their meanings, his life and the places that keep his memory, and free lessons for every age.', 'ശ്രീനാരായണഗുരുവിന്റെ കൃതികളും അർഥവും, ജീവിതവും സ്ഥലങ്ങളും, എല്ലാ പ്രായക്കാർക്കുമുള്ള സൗജന്യ പാഠങ്ങൾ.')}</p>
+<div class="hero2__actions">
 <a class="btn btn--primary" href="/krithis/">${bi('Browse the krithis', 'കൃതികൾ കാണുക')}</a>
 <a class="btn btn--ghost" href="/learn/">${bi('Begin learning', 'പഠനം തുടങ്ങുക')}</a>
 </div>
 </div>
-<div class="hero__fig">
-<div class="portrait"><span class="portrait__note">[Portrait: add a public-domain archival photograph here, with its source credit]</span></div>
 </div>
+<svg class="hero2__hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V120C120 70 220 40 330 70C430 98 500 150 620 120C760 84 820 20 960 40C1080 58 1160 110 1270 96C1350 86 1400 60 1440 40V200Z"/></svg>
 </section>
 
 <section class="band"><div class="wrap">${searchForm(true)}</div></section>
-
-<section class="quote"><div class="wrap quote__in">
-<div class="quote__ml" lang="ml">ഒരു ജാതി ഒരു മതം ഒരു ദൈവം മനുഷ്യന്</div>
-<div class="quote__en">One caste, one religion, one god for humankind.</div>
-<div class="quote__who">Sree Narayana Guru</div>
-</div></section>
 
 <section class="wrap section">
 <div class="section__head">
@@ -286,14 +321,14 @@ function workRow(w) {
   if (w.verseCount) meta.push(w.verseCount + ' verses');
   meta.push(langLabel[w.language] || '');
   if (w.year) meta.push(w.year);
-  return `<a class="workrow" href="${workUrl(w)}" data-facets="${esc(w.language + ' ' + w.category + (hasText(w) ? ' hastext' : '') + (hasAudio(w) ? ' hasaudio' : ''))}">
+  return `<a class="workrow" href="${workUrl(w)}" data-facets="${esc(w.language + ' ' + w.category + (hasText(w) ? ' hastext' : '') + (hasAudio(w) ? ' hasaudio' : '') + (videoMap[w.id] ? ' hasvideo' : ''))}">
 <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex:0 0 auto" fill="none" stroke="currentColor" stroke-width="1.5">
 <circle cx="11" cy="11" r="9.25"/><path d="M9 7 L15 11 L9 15 Z" fill="currentColor" stroke="none"/></svg>
 <span class="workrow__titles">
 <span class="workrow__en">${esc(w.titleEn)}</span>
 <span class="workrow__ml" lang="ml">${esc(w.titleMl)}</span>
 </span>
-<span class="workrow__meta">${esc(meta.filter(Boolean).join(' · '))}${hasAudio(w) ? ' <span class="tag tag--audio">audio</span>' : ''}</span>
+<span class="workrow__meta">${esc(meta.filter(Boolean).join(' · '))}${hasAudio(w) ? ' <span class="tag tag--audio">audio</span>' : ''}${videoMap[w.id] ? ' <span class="tag tag--video">video</span>' : ''}</span>
 </a>`;
 }
 
@@ -307,13 +342,8 @@ function buildKrithisIndex() {
   const withAudio = works.works.filter(hasAudio).length;
 
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Krithis</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head">
-<div class="eyebrow">${works.works.length} ${bi('works catalogued', 'കൃതികൾ')}</div>
-<h2>${bi('The krithis', 'കൃതികൾ')}</h2>
-<p>${bi('Everything he wrote, in Malayalam, Sanskrit and Tamil. Each page carries the text, a transliteration, a plain-language meaning and a recording where one exists.', 'മലയാളത്തിലും സംസ്കൃതത്തിലും തമിഴിലും അദ്ദേഹം എഴുതിയതെല്ലാം.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Krithis', works.works.length + ' ' + bi('works catalogued', 'കൃതികൾ'), bi('The krithis', 'കൃതികൾ'), bi('Everything he wrote, in Malayalam, Sanskrit and Tamil. Each page carries the text, a transliteration, a plain-language meaning and a recording where one exists.', 'മലയാളത്തിലും സംസ്കൃതത്തിലും തമിഴിലും അദ്ദേഹം എഴുതിയതെല്ലാം.'))}
+<section class="wrap section" style="padding-top:40px">
 
 <div class="notice" style="margin-bottom:28px">
 <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 L19 18 H1 Z M10 7 v5 M10 14.5 v1"/></svg>
@@ -333,11 +363,12 @@ Nothing has been invented to fill the gaps: a work with no verified text says so
 <button class="chip" type="button" data-filter="translation" aria-pressed="false">Translations</button>
 <button class="chip" type="button" data-filter="hastext" aria-pressed="false">Has text</button>
 <button class="chip" type="button" data-filter="hasaudio" aria-pressed="false">Has audio</button>
+<button class="chip" type="button" data-filter="hasvideo" aria-pressed="false">Has video</button>
 </div>
 
 <div id="worklist">
 ${order.filter((c) => byCat[c]).map((c) => `
-<h3 style="font-size:26px; margin:34px 0 14px">${bi(works.categories[c].en, works.categories[c].ml)}</h3>
+<h3 style="font-size:1.7rem; margin:34px 0 14px">${bi(works.categories[c].en, works.categories[c].ml)}</h3>
 <div class="worklist">
 ${byCat[c].sort((a, b) => a.titleEn.localeCompare(b.titleEn)).map(workRow).join('\n')}
 </div>`).join('\n')}
@@ -397,22 +428,13 @@ ${v.en ? `<div class="verse__en">${esc(v.en)}</div>` : ''}
   ];
 
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / <a href="/krithis/">Krithis</a> / ${esc(w.titleEn)}</div>
+${pageHead('<a href="/">Home</a> / <a href="/krithis/">Krithis</a> / ' + esc(w.titleEn),
+    esc([works.categories[w.category].en, langLabel[w.language], w.verseCount ? w.verseCount + ' verses' : ''].filter(Boolean).join(' · ')),
+    '<span class="ml" lang="ml" style="font-size:clamp(1.6rem,6vw,3.6rem); line-height:1.3">' + esc(w.titleMl) + '</span>',
+    esc(w.titleEn) + (w.subtitleEn ? ', ' + esc(w.subtitleEn.toLowerCase()) : ''),
+    '<div class="row" style="margin-top:10px"><button class="btn btn--ghost" type="button" onclick="window.print()" style="border-color:var(--chalk); color:var(--chalk)">Print</button><a class="btn btn--ghost" href="/contribute/" style="border-color:var(--chalk); color:var(--chalk)">Suggest a correction</a></div>')}
 
-<section class="wrap" style="padding-block:22px 34px">
-<div class="row" style="justify-content:space-between; align-items:flex-end; gap:24px 40px">
-<div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:8px">
-<div class="eyebrow">${esc([works.categories[w.category].en, langLabel[w.language], w.verseCount ? w.verseCount + ' verses' : ''].filter(Boolean).join(' · '))}</div>
-<h1 class="ml" lang="ml" style="font-size:clamp(36px,6vw,58px); line-height:1.25">${esc(w.titleMl)}</h1>
-<div style="font-family:var(--serif); font-size:clamp(20px,2.6vw,27px); color:var(--fg-2)">${esc(w.titleEn)}${w.subtitleEn ? ', ' + esc(w.subtitleEn.toLowerCase()) : ''}</div>
-</div>
-<div class="row" style="flex:0 1 300px">
-<button class="btn btn--ghost" type="button" onclick="window.print()">Print</button>
-<a class="btn btn--ghost" href="/contribute/">Suggest a correction</a>
-</div>
-</div>
-</section>
-
+<div style="height:34px"></div>
 <section class="wrap" style="padding-bottom:34px">
 <div class="player" data-player data-sources='${esc(JSON.stringify(w.audio || []))}'>
 <div class="player__row">
@@ -439,6 +461,8 @@ This site adds chanting that is newly recorded under an open licence, or used wi
 </div>`}
 </div>
 </section>
+
+${videoBlock(w)}
 
 <section class="wrap" style="padding-bottom:64px">
 <div class="split">
@@ -485,12 +509,8 @@ ${next ? `<a href="${workUrl(next)}">${esc(next.titleEn)} &rarr;</a>` : '<span><
 function buildListen() {
   const withAudio = works.works.filter(hasAudio);
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Listen</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head">
-<h2>${bi('Listen', 'കേൾക്കാം')}</h2>
-<p>${bi('Chanting of the krithis, with the text following along. Every recording names its singers, its year and its licence.', 'കൃതികളുടെ പാരായണം, പാഠം ഒപ്പം കാണാം. ഓരോ ശബ്ദരേഖയ്ക്കും ഗായകർ, വർഷം, അനുമതി എന്നിവ രേഖപ്പെടുത്തിയിരിക്കുന്നു.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Listen', '', bi('Listen', 'കേൾക്കാം'), bi('Chanting of the krithis, with the text following along. Every recording names its singers, its year and its licence.', 'കൃതികളുടെ പാരായണം, പാഠം ഒപ്പം കാണാം. ഓരോ ശബ്ദരേഖയ്ക്കും ഗായകർ, വർഷം, അനുമതി എന്നിവ രേഖപ്പെടുത്തിയിരിക്കുന്നു.'))}
+<section class="wrap section" style="padding-top:40px">
 
 ${withAudio.length === 0 ? `
 <div class="notice" style="margin-bottom:30px">
@@ -529,13 +549,8 @@ function buildLearn() {
   const paths = lessons.paths;
   const classroom = paths.find((p) => p.id === 'classroom');
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Learn</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head">
-<div class="eyebrow">${bi('Learn', 'പഠിക്കാം')}</div>
-<h2 style="font-size:clamp(32px,5vw,52px)">${bi('Study the Guru’s message, step by step.', 'ഗുരുവിന്റെ സന്ദേശം ഘട്ടം ഘട്ടമായി പഠിക്കാം.')}</h2>
-<p>${bi('Pick the path that fits you. Every lesson ties back to the original verses and their recordings.', 'നിങ്ങൾക്കു ചേരുന്ന വഴി തിരഞ്ഞെടുക്കുക. ഓരോ പാഠവും മൂല ശ്ലോകങ്ങളുമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Learn', bi('Learn', 'പഠിക്കാം'), bi('Study the Guru’s message, step by step.', 'ഗുരുവിന്റെ സന്ദേശം ഘട്ടം ഘട്ടമായി പഠിക്കാം.'), bi('Pick the path that fits you. Every lesson ties back to the original verses and their recordings.', 'നിങ്ങൾക്കു ചേരുന്ന വഴി തിരഞ്ഞെടുക്കുക. ഓരോ പാഠവും മൂല ശ്ലോകങ്ങളുമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു.'))}
+<section class="wrap section" style="padding-top:40px">
 <div class="grid">
 ${paths.map((p) => `<div class="card">
 <span class="card__num">${bi(p.audienceEn, p.audienceMl)}${p.durationEn ? ' · ' + esc(p.durationEn) : ''}</span>
@@ -613,13 +628,8 @@ ${classroom.resources.map((r) => `<div style="border:1px solid var(--teal-mid); 
 
 function buildLife() {
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Life</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head">
-<div class="eyebrow">1856 – 1928</div>
-<h2 style="font-size:clamp(32px,5vw,52px)">${bi('A life that changed how Kerala thought', 'കേരളത്തിന്റെ ചിന്തയെ മാറ്റിയ ജീവിതം')}</h2>
-<p>${bi('From a village teacher called Nanu Asan to the man whose one sentence about caste is carved across the state. Dates follow the published accounts; where sources disagree the page says so.', 'നാണു ആശാൻ എന്ന നാട്ടിൻപുറത്തെ അധ്യാപകനിൽ നിന്ന് കേരളമാകെ ആലേഖനം ചെയ്യപ്പെട്ട വാക്യത്തിന്റെ ഉടമയിലേക്ക്.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Life', '1856 – 1928', bi('A life that changed how Kerala thought', 'കേരളത്തിന്റെ ചിന്തയെ മാറ്റിയ ജീവിതം'), bi('From a village teacher called Nanu Asan to the man whose one sentence about caste is carved across the state. Dates follow the published accounts; where sources disagree the page says so.', 'നാണു ആശാൻ എന്ന നാട്ടിൻപുറത്തെ അധ്യാപകനിൽ നിന്ന് കേരളമാകെ ആലേഖനം ചെയ്യപ്പെട്ട വാക്യത്തിന്റെ ഉടമയിലേക്ക്.'))}
+<section class="wrap section" style="padding-top:44px">
 <div class="timeline">
 ${timeline.events.map((e) => `<div class="tl-item" data-major="${!!e.major}">
 <span class="tl-item__date">${esc(e.date)}</span>
@@ -644,12 +654,8 @@ ${e.work ? ` ${e.place ? '·' : ''} <a href="/krithis/${esc(e.work)}/">Read the 
 
 function buildPlaces() {
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Places</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head">
-<h2>${bi('Places', 'സ്ഥലങ്ങൾ')}</h2>
-<p>${bi('The hill, the river and the ashrams where this life happened. Visiting details are left blank rather than guessed; fill them in from the institutions themselves.', 'ഈ ജീവിതം നടന്ന കുന്നും പുഴയും ആശ്രമങ്ങളും.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Places', '', bi('Places', 'സ്ഥലങ്ങൾ'), bi('The hill, the river and the ashrams where this life happened. Visiting details are left blank rather than guessed; fill them in from the institutions themselves.', 'ഈ ജീവിതം നടന്ന കുന്നും പുഴയും ആശ്രമങ്ങളും.'))}
+<section class="wrap section" style="padding-top:40px">
 <div class="grid">
 ${places.places.map((p) => `<div class="card" id="${esc(p.id)}">
 <span class="card__num">${esc(p.district)}</span>
@@ -674,12 +680,8 @@ ${places.places.map((p) => `<div class="card" id="${esc(p.id)}">
 
 function buildLibrary() {
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Library</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head">
-<h2>${bi('Library', 'ഗ്രന്ഥശാല')}</h2>
-<p>${bi('Where to read further, and which archives hold the primary material.', 'കൂടുതൽ വായിക്കാനുള്ള ഇടങ്ങളും പ്രാഥമിക രേഖകൾ സൂക്ഷിക്കുന്ന ശേഖരങ്ങളും.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Library', '', bi('Library', 'ഗ്രന്ഥശാല'), bi('Where to read further, and which archives hold the primary material.', 'കൂടുതൽ വായിക്കാനുള്ള ഇടങ്ങളും പ്രാഥമിക രേഖകൾ സൂക്ഷിക്കുന്ന ശേഖരങ്ങളും.'))}
+<section class="wrap section" style="padding-top:40px">
 
 <h3 style="font-size:26px; margin-bottom:14px">${bi('Sayings', 'വചനങ്ങൾ')}</h3>
 <div class="grid grid--2">
@@ -714,10 +716,8 @@ ${library.archives.map((a) => `<a class="card" href="${esc(a.url)}" rel="noopene
 
 function buildSearch() {
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Search</div>
-<section class="wrap section" style="padding-top:28px">
-<div class="section__head"><h2>${bi('Search', 'തിരയുക')}</h2>
-<p>${bi('Searches titles, verses, summaries, places and the timeline. Type in Malayalam or in English.', 'തലക്കെട്ടുകൾ, ശ്ലോകങ്ങൾ, സ്ഥലങ്ങൾ, കാലരേഖ എന്നിവയിൽ തിരയുന്നു.')}</p></div>
+${pageHead('<a href="/">Home</a> / Search', '', bi('Search', 'തിരയുക'), bi('Searches titles, verses, summaries, places and the timeline. Type in Malayalam or in English.', 'തലക്കെട്ടുകൾ, ശ്ലോകങ്ങൾ, സ്ഥലങ്ങൾ, കാലരേഖ എന്നിവയിൽ തിരയുന്നു.'))}
+<section class="wrap section" style="padding-top:40px">
 <form role="search" onsubmit="return false">
 <label class="sr" for="q">Search</label>
 <input class="field" style="width:100%; max-width:640px" id="q" name="q" type="search" data-search-input
@@ -733,9 +733,8 @@ function buildSearch() {
 
 function buildAbout() {
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / About</div>
-<section class="wrap section" style="padding-top:28px; max-width:860px">
-<div class="section__head"><h2>${bi('Sources and licences', 'സ്രോതസ്സുകളും അനുമതികളും')}</h2></div>
+${pageHead('<a href="/">Home</a> / About', '', bi('Sources and licences', 'സ്രോതസ്സുകളും അനുമതികളും'))}
+<section class="wrap section" style="padding-top:44px; max-width:860px">
 <div class="stack" style="gap:26px">
 <div>
 <h3 style="font-size:24px; margin-bottom:8px">The Guru's own writing</h3>
@@ -775,12 +774,8 @@ function buildAbout() {
 
 function buildContribute() {
   const body = `
-<div class="wrap crumbs"><a href="/">Home</a> / Contribute</div>
-<section class="wrap section" style="padding-top:28px; max-width:860px">
-<div class="section__head">
-<h2>${bi('Contribute', 'സംഭാവന ചെയ്യുക')}</h2>
-<p>${bi('This site is a frame waiting to be filled. Three kinds of help matter most.', 'ഈ സൈറ്റ് നിറയ്ക്കാൻ കാത്തിരിക്കുന്ന ഒരു ചട്ടക്കൂടാണ്.')}</p>
-</div>
+${pageHead('<a href="/">Home</a> / Contribute', '', bi('Contribute', 'സംഭാവന ചെയ്യുക'), bi('This site is a frame waiting to be filled. Three kinds of help matter most.', 'ഈ സൈറ്റ് നിറയ്ക്കാൻ കാത്തിരിക്കുന്ന ഒരു ചട്ടക്കൂടാണ്.'))}
+<section class="wrap section" style="padding-top:44px; max-width:860px">
 <div class="grid">
 <div class="card"><span class="card__num">01</span><h3>Transcribe a text</h3>
 <p>Most works have no text on the site yet. If you can read Malayalam, Sanskrit or Tamil and have a printed edition in hand, a transcription with the edition named is the single most useful thing you can give.</p></div>
@@ -862,21 +857,17 @@ ${urls.map((u) => `<url><loc>${SITE.origin}${u}</loc></url>`).join('\n')}
     short_name: 'SN Guru',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAF8F2',
-    theme_color: '#0F2E2B',
+    background_color: '#F1F3EE',
+    theme_color: '#173F3C',
     description: 'The works, life and teaching of Sree Narayana Guru.',
     icons: [{ src: '/assets/img/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
   }, null, 2));
 
-  write('assets/img/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-<rect width="40" height="40" fill="#0F2E2B"/>
-<circle cx="20" cy="20" r="15" fill="none" stroke="#FAF8F2" stroke-width="2"/>
-<circle cx="20" cy="20" r="9" fill="none" stroke="#E0A526" stroke-width="2"/>
-<circle cx="20" cy="20" r="3.5" fill="#FAF8F2"/></svg>`);
+  write('assets/img/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#173F3C"/><path d="${OCT(40)}" fill="none" stroke="#F1F3EE" stroke-width="4"/><path d="${OCT(24)}" fill="none" stroke="#E4A91B" stroke-width="4"/><circle cx="50" cy="50" r="7" fill="#F1F3EE"/></svg>`);
 
   /* Cache the shell; always go to the network first for pages so corrections
      to a text are never served stale from a visitor's device. */
-  write('sw.js', `const CACHE = 'sng-v1';
+  write('sw.js', `const CACHE = 'sng-v2';
 const SHELL = ['/', '/assets/css/site.css', '/assets/js/app.js', '/assets/js/search.js', '/search-index.json', '/404.html'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

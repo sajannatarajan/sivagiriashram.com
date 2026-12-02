@@ -1,0 +1,291 @@
+{
+ "_comment": "YouTube videos from the Gurudeva Kudumbam channel, matched to works by title. k: c = commentary, o = other. Matches are by title and unverified; check before relying on them.",
+ "videos": {
+  "daiva-dasakam": [
+   {
+    "id": "ZWCw5uWJTtw",
+    "k": "c"
+   },
+   {
+    "id": "jqjROgIPQU0",
+    "k": "o"
+   },
+   {
+    "id": "FCLOpGBkcBg",
+    "k": "o"
+   }
+  ],
+  "atmopadesa-satakam": [
+   {
+    "id": "scMiLQn4wjI",
+    "k": "c"
+   },
+   {
+    "id": "hA4BFaaBlvs",
+    "k": "o"
+   },
+   {
+    "id": "74cTVXiUFgE",
+    "k": "o"
+   }
+  ],
+  "darsana-mala": [
+   {
+    "id": "LY_zMjsmAWU",
+    "k": "o"
+   },
+   {
+    "id": "0qMtpbRTR5g",
+    "k": "o"
+   },
+   {
+    "id": "NBZAGwAGoKk",
+    "k": "o"
+   }
+  ],
+  "anukampa-dasakam": [
+   {
+    "id": "LatmrdTXBVc",
+    "k": "o"
+   }
+  ],
+  "jiva-karunya-panchakam": [
+   {
+    "id": "roWrXVVIaWQ",
+    "k": "o"
+   }
+  ],
+  "jati-nirnayam": [
+   {
+    "id": "A8oU1By8Cs0",
+    "k": "o"
+   }
+  ],
+  "brahma-vidya-panchakam": [
+   {
+    "id": "JKLe1dGgdt8",
+    "k": "o"
+   }
+  ],
+  "municharya-panchakam": [
+   {
+    "id": "6wn2njZN8rM",
+    "k": "o"
+   }
+  ],
+  "advaita-dipika": [
+   {
+    "id": "pZE3k92VS54",
+    "k": "o"
+   }
+  ],
+  "svanubhava-giti": [
+   {
+    "id": "yQxmbpik3oY",
+    "k": "o"
+   }
+  ],
+  "kundalini-pattu": [
+   {
+    "id": "Br_nUshH47I",
+    "k": "o"
+   }
+  ],
+  "indriya-vairagyam": [
+   {
+    "id": "OlZ8oVi31Wk",
+    "k": "o"
+   }
+  ],
+  "chijjada-chintanam": [
+   {
+    "id": "cTAg9-FAm60",
+    "k": "o"
+   }
+  ],
+  "siva-satakam": [
+   {
+    "id": "QkV9BcBToIY",
+    "k": "o"
+   },
+   {
+    "id": "aCHK9KUBv-o",
+    "k": "o"
+   },
+   {
+    "id": "3iKRP5N2J9I",
+    "k": "o"
+   }
+  ],
+  "siva-prasada-panchakam": [
+   {
+    "id": "9sf6ZQsQGa0",
+    "k": "c"
+   },
+   {
+    "id": "VmUd2ia2DJU",
+    "k": "c"
+   },
+   {
+    "id": "u-ysmY4FQT8",
+    "k": "c"
+   }
+  ],
+  "sadasiva-darsanam": [
+   {
+    "id": "tAI8SeEKx24",
+    "k": "c"
+   },
+   {
+    "id": "W_DhkfX2tDM",
+    "k": "o"
+   }
+  ],
+  "ardhanarisvara-stavam": [
+   {
+    "id": "XphVJrYBY2g",
+    "k": "c"
+   },
+   {
+    "id": "s5KraAMK_ks",
+    "k": "o"
+   }
+  ],
+  "pinda-nandi": [
+   {
+    "id": "e-F_llqSaK8",
+    "k": "c"
+   },
+   {
+    "id": "ytwJtGTHKz4",
+    "k": "o"
+   }
+  ],
+  "kali-natakam": [
+   {
+    "id": "RbOYqblhYok",
+    "k": "c"
+   },
+   {
+    "id": "WrbL4dGyMvA",
+    "k": "o"
+   }
+  ],
+  "bhadrakali-ashtakam": [
+   {
+    "id": "7uZ2qP_0_nU",
+    "k": "c"
+   },
+   {
+    "id": "ppkUoZptJvU",
+    "k": "o"
+   }
+  ],
+  "devi-stavam": [
+   {
+    "id": "pHk0Ozgm1sY",
+    "k": "o"
+   }
+  ],
+  "janani-navaratna-manjari": [
+   {
+    "id": "lQ1FKtcpGHc",
+    "k": "o"
+   }
+  ],
+  "navamanjari": [
+   {
+    "id": "SD-jMhufrWs",
+    "k": "c"
+   },
+   {
+    "id": "39JJAOEAs50",
+    "k": "c"
+   },
+   {
+    "id": "Nn1HCZlOU-M",
+    "k": "c"
+   }
+  ],
+  "shanmukha-stavam": [
+   {
+    "id": "DAK49nLMw-Q",
+    "k": "o"
+   },
+   {
+    "id": "d8UufskLlng",
+    "k": "o"
+   }
+  ],
+  "bahuleya-ashtakam": [
+   {
+    "id": "dhEAzDIinsY",
+    "k": "c"
+   },
+   {
+    "id": "Ec8Rt6TE-DQ",
+    "k": "o"
+   }
+  ],
+  "chidambara-ashtakam": [
+   {
+    "id": "np2i-7afTRg",
+    "k": "o"
+   }
+  ],
+  "vinayaka-ashtakam": [
+   {
+    "id": "ySDU24v7Y3A",
+    "k": "c"
+   },
+   {
+    "id": "CBxSDHWy0JY",
+    "k": "c"
+   },
+   {
+    "id": "s6fXUeubAJ8",
+    "k": "c"
+   }
+  ],
+  "guha-ashtakam": [
+   {
+    "id": "IcXYRMQr1zk",
+    "k": "o"
+   }
+  ],
+  "vasudeva-ashtakam": [
+   {
+    "id": "wL53JEljj1w",
+    "k": "o"
+   }
+  ],
+  "vishnu-ashtakam": [
+   {
+    "id": "cFxIGnIj_rU",
+    "k": "o"
+   }
+  ],
+  "sri-krishna-darsanam": [
+   {
+    "id": "LPTg07h6HrI",
+    "k": "o"
+   },
+   {
+    "id": "5w03fxfiXlA",
+    "k": "o"
+   }
+  ],
+  "homa-mantram": [
+   {
+    "id": "hySM9QnMA2w",
+    "k": "o"
+   }
+  ],
+  "isavasya-upanishad": [
+   {
+    "id": "ypoV6cBk5Bk",
+    "k": "o"
+   }
+  ]
+ }
+}

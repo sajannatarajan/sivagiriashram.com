@@ -142,6 +142,37 @@
     }
   }
 
+  /* ---- Click-to-load video ------------------------------------------- */
+  /* Nothing from YouTube loads until a visitor presses play. If a frame is
+     blocked (strict browser settings, a preview sandbox), the link opens
+     the video on YouTube instead. */
+
+  function initVideo() {
+    document.addEventListener('click', function (e) {
+      var play = e.target.closest ? e.target.closest('.vid__play') : null;
+      if (!play || play.getAttribute('data-fallback')) return;
+      e.preventDefault();
+      var frame = play.parentNode;
+      var id = frame.parentNode.getAttribute('data-id');
+      var f = document.createElement('iframe');
+      var onBlocked = function (ev) {
+        if (!/frame|child/.test(ev.violatedDirective)) return;
+        document.removeEventListener('securitypolicyviolation', onBlocked);
+        if (f.parentNode === frame) frame.replaceChild(play, f);
+        play.setAttribute('data-fallback', '1');
+        window.open(play.href, '_blank', 'noopener');
+      };
+      document.addEventListener('securitypolicyviolation', onBlocked);
+      setTimeout(function () { document.removeEventListener('securitypolicyviolation', onBlocked); }, 5000);
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      f.title = play.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChild(f, play);
+    });
+  }
+
   /* ---- Service worker ------------------------------------------------ */
 
   function initSW() {
@@ -161,7 +192,7 @@
   }
 
   ready(function () {
-    initLang(); initTheme(); initNav(); initTabs(); initFilters(); initSW();
+    initLang(); initTheme(); initNav(); initTabs(); initFilters(); initVideo(); initSW();
   });
 
   window.SNG = { applyLang: applyLang, applyTheme: applyTheme };
