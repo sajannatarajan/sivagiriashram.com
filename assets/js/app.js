@@ -51,6 +51,19 @@
     if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', theme);
     store(THEME_KEY, theme);
+    /* Keep the browser's status bar matching the header when the visitor
+       picks a theme that differs from their system setting. */
+    var tag = document.querySelector('meta[name="theme-color"][data-js]');
+    if (theme === 'auto') { if (tag) tag.parentNode.removeChild(tag); }
+    else {
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('name', 'theme-color'); tag.setAttribute('data-js', '1');
+        var first = document.querySelector('meta[name="theme-color"]');
+        document.head.insertBefore(tag, first);
+      }
+      tag.setAttribute('content', theme === 'dark' ? '#0E1A15' : '#F1F3EE');
+    }
     var btns = document.querySelectorAll('[data-theme-toggle]');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-label', 'Change colour theme, currently ' + theme);

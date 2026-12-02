@@ -148,7 +148,7 @@ function head(title, desc, url, extraCss = '') {
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(SITE.origin + url)}">
@@ -157,7 +157,7 @@ function head(title, desc, url, extraCss = '') {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(SITE.origin + url)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#173F3C">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F3EE">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1A15">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
@@ -858,7 +858,7 @@ ${urls.map((u) => `<url><loc>${SITE.origin}${u}</loc></url>`).join('\n')}
     start_url: '/',
     display: 'standalone',
     background_color: '#F1F3EE',
-    theme_color: '#173F3C',
+    theme_color: '#F1F3EE',
     description: 'The works, life and teaching of Sree Narayana Guru.',
     icons: [{ src: '/assets/img/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
   }, null, 2));
