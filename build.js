@@ -435,7 +435,7 @@ ${pageHead('<a href="/">Home</a> / <a href="/krithis/">Krithis</a> / ' + esc(w.t
     '<div class="row" style="margin-top:10px"><button class="btn btn--ghost" type="button" onclick="window.print()" style="border-color:var(--chalk); color:var(--chalk)">Print</button><a class="btn btn--ghost" href="/contribute/" style="border-color:var(--chalk); color:var(--chalk)">Suggest a correction</a></div>')}
 
 <div style="height:34px"></div>
-<section class="wrap" style="padding-bottom:34px">
+${hasAudio(w) ? `<section class="wrap" style="padding-bottom:34px">
 <div class="player" data-player data-sources='${esc(JSON.stringify(w.audio || []))}'>
 <div class="player__row">
 <button class="iconbtn" type="button" data-prev aria-label="Previous verse">
@@ -460,7 +460,7 @@ This site adds chanting that is newly recorded under an open licence, or used wi
 <a href="/contribute/">Offer a recording</a>.
 </div>`}
 </div>
-</section>
+</section>` : ''}
 
 ${videoBlock(w)}
 
