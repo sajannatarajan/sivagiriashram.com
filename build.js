@@ -41,7 +41,7 @@ for (const w of works.works) {
   const old = Object.fromEntries((w.verses || []).map((v) => [v.n, v]));
   w.verses = t.verses.map((v) => ({ ...(old[v.n] && old[v.n].translit ? { translit: old[v.n].translit, en: old[v.n].en } : {}), ...v }));
   w.preface = t.preface || '';
-  w.reading = t.reading || [];
+  w.reading = [...(t.reading || []), { title: 'Sree Narayana Guru Krithikal Sampoornam (Malayalam, 3 volumes)', by: 'With commentary by Muni Narayana Prasad. DC Books.' }];
   w.textStatus = 'draft';
   w.textSource = t.source;
   const count = t.verses.length;
