@@ -41,11 +41,13 @@ for (const w of works.works) {
   const old = Object.fromEntries((w.verses || []).map((v) => [v.n, v]));
   w.verses = t.verses.map((v) => ({ ...(old[v.n] && old[v.n].translit ? { translit: old[v.n].translit, en: old[v.n].en } : {}), ...v }));
   w.preface = t.preface || '';
+  w.reading = t.reading || [];
   w.textStatus = 'draft';
   w.textSource = t.source;
   const count = t.verses.length;
   w.textNote = 'Transcribed from the Sivagiri Mutt text as published on anandham.online, keeping its spellings. It has not been checked against a printed edition here, so treat it as a working copy.'
-    + (t.numbered && w.verseCount && w.verseCount !== count ? ` The catalogue lists ${w.verseCount} verses; this text has ${count}.` : '');
+    + (t.numbered && w.verseCount && w.verseCount !== count ? ` The catalogue lists ${w.verseCount} verses; this text has ${count}.` : '')
+    + (t.meaningNote ? ' ' + t.meaningNote : '');
 }
 
 /* ---------- helpers ---------- */
@@ -439,6 +441,7 @@ ${hasAudio(w) && v.start != null ? `<button class="iconbtn" type="button" data-p
 ${v.note ? `<p class="verse__note" lang="ml">${esc(v.note)}</p>` : ''}
 ${v.translit ? `<div class="verse__translit">${esc(v.translit)}</div>` : ''}
 ${v.en ? `<div class="verse__en">${esc(v.en)}</div>` : ''}
+${v.commentary ? `<details class="verse__teachers"><summary>${bi('Commentary', 'വ്യാഖ്യാനം')}</summary><ul>${v.commentary.map((c) => `<li>${esc(c.text)} <a href="${esc(c.url)}" rel="noopener" target="_blank">${esc(c.who)}</a></li>`).join('')}</ul></details>` : ''}
 </article>`).join('\n')
     + (missing.length && filled.length ? `
 <article class="verse" style="align-items:flex-start">
@@ -500,6 +503,10 @@ ${verses || ''}
 ${(!verses && w.textStatus === 'none') ? '' : ''}
 </div>
 <aside class="split__side">
+${(w.reading && w.reading.length) ? `<div class="panel">
+<h2>${bi('Further reading', 'കൂടുതൽ വായനയ്ക്ക്')}</h2>
+<ul class="small readlist">${w.reading.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.title)}</a>` : esc(r.title)}<br>${esc(r.by)}</li>`).join('')}</ul>
+</div>` : ''}
 <div class="panel">
 <h2>${bi('About this work', 'ഈ കൃതിയെക്കുറിച്ച്')}</h2>
 <p class="small">${bi(w.summaryEn, w.summaryMl, 'span')}</p>

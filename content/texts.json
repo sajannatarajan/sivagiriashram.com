@@ -2865,47 +2865,144 @@
    "verses": [
     {
      "n": 1,
-     "ml": "ദൈവമേ! കാത്തുകൊള്‍കങ്ങു\nകൈവിടാതിങ്ങു ഞങ്ങളെ;\nനാവികന്‍ നീ ഭവാബ്ധിക്കൊ-\nരാവിവന്‍തോണി നിന്‍പദം."
+     "ml": "ദൈവമേ! കാത്തുകൊള്‍കങ്ങു\nകൈവിടാതിങ്ങു ഞങ്ങളെ;\nനാവികന്‍ നീ ഭവാബ്ധിക്കൊ-\nരാവിവന്‍തോണി നിന്‍പദം.",
+     "en": "God, protect us, and do not let go of us here. You are the helmsman, and your feet are the great steam-boat across the ocean of becoming.",
+     "commentary": [
+      {
+       "who": "Narayana Gurukula, introduction to Nitya Chaitanya Yati’s commentary",
+       "url": "https://www.narayanagurukula.org/Pages/Publications/NCY_dasakam.html",
+       "text": "Nitya Chaitanya Yati’s introduction describes the prayer as starting devotionally, even somewhat dualistically, with a person in despair, and then taking the reader towards a deeper, non-dual understanding."
+      },
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads the opening cry as an expression of helplessness that begins the path of dependence and surrender."
+      }
+     ]
     },
     {
      "n": 2,
-     "ml": "ഒന്നൊന്നായെണ്ണിയെണ്ണിത്തൊ-\nട്ടെണ്ണും പൊരുളൊടുങ്ങിയാല്‍\nനിന്നിടും ദൃക്കുപോലുള്ളം\nനിന്നിലസ്പന്ദമാകണം."
+     "ml": "ഒന്നൊന്നായെണ്ണിയെണ്ണിത്തൊ-\nട്ടെണ്ണും പൊരുളൊടുങ്ങിയാല്‍\nനിന്നിടും ദൃക്കുപോലുള്ളം\nനിന്നിലസ്പന്ദമാകണം.",
+     "en": "When the things we count, one by one, have all come to an end, may the mind become still in You, like the seeing that remains."
     },
     {
      "n": 3,
-     "ml": "അന്നവസ്ത്രാദി മുട്ടാതെ\nതന്നുരക്ഷിച്ചു ഞങ്ങളെ\nധന്യരാക്കുന്ന നീയൊന്നു-\nതന്നെ ഞങ്ങള്‍ക്കു തമ്പുരാന്‍."
+     "ml": "അന്നവസ്ത്രാദി മുട്ടാതെ\nതന്നുരക്ഷിച്ചു ഞങ്ങളെ\nധന്യരാക്കുന്ന നീയൊന്നു-\nതന്നെ ഞങ്ങള്‍ക്കു തമ്പുരാന്‍.",
+     "en": "You alone are our Lord. You protect us and make us blessed, never letting us go without food, clothing and all we need.",
+     "commentary": [
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads God here as the giver of food and clothing, so that gratitude and care for others become an ethical act."
+      }
+     ]
     },
     {
      "n": 4,
-     "ml": "ആഴിയും തിരയും കാറ്റു-\nമാഴവും പോലെ ഞങ്ങളും\nമായയും നിന്‍മഹിമയും\nനീയുമെന്നുള്ളിലാകണം."
+     "ml": "ആഴിയും തിരയും കാറ്റു-\nമാഴവും പോലെ ഞങ്ങളും\nമായയും നിന്‍മഹിമയും\nനീയുമെന്നുള്ളിലാകണം.",
+     "en": "Like the ocean, the wave, the wind and the depth, may we, maya, Your glory and You be one in my inner awareness.",
+     "commentary": [
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads the ocean, wave, wind and depth as a picture of the non-dual relation between the Absolute, the individual and maya."
+      },
+      {
+       "who": "Kerala Tourism, Sree Narayana Guru pages",
+       "url": "https://www.keralatourism.org/sreenarayanaguru/vision/advaita-darshanam/daiva-dasakam",
+       "text": "Kerala Tourism’s Guru pages use the same image: the four cannot be separated from one another, just as the individual, maya and the divine glory cannot be."
+      }
+     ]
     },
     {
      "n": 5,
-     "ml": "നീയല്ലോ സൃഷ്ടിയും സ്രഷ്ടാ-\nവായതും സൃഷ്ടിജാലവും\nനീയല്ലോ ദൈവമേ! സൃഷ്ടി-\nക്കുള്ള സാമഗ്രിയായതും."
+     "ml": "നീയല്ലോ സൃഷ്ടിയും സ്രഷ്ടാ-\nവായതും സൃഷ്ടിജാലവും\nനീയല്ലോ ദൈവമേ! സൃഷ്ടി-\nക്കുള്ള സാമഗ്രിയായതും.",
+     "en": "You are creation, the creator and everything created. O God, You are also the material from which it is made.",
+     "commentary": [
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads creator, creation and creatures as one continuous reality, with God as both the maker and the material."
+      }
+     ]
     },
     {
      "n": 6,
-     "ml": "നീയല്ലോ മായയും മായാ-\nവിയും മായാവിനോദനും\nനീയല്ലോ മായയേ നീക്കി-\nസ്സായുജ്യം നല്‍കുമാര്യനും."
+     "ml": "നീയല്ലോ മായയും മായാ-\nവിയും മായാവിനോദനും\nനീയല്ലോ മായയേ നീക്കി-\nസ്സായുജ്യം നല്‍കുമാര്യനും.",
+     "en": "You are maya, the one who wields maya, and the one who delights in its play. You are also the noble one who removes maya and grants union with Yourself.",
+     "commentary": [
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads maya in three ways here: the Divine as maya itself, as the one who projects it, and as the one who enjoys it."
+      }
+     ]
     },
     {
      "n": 7,
-     "ml": "നീ സത്യം ജ്ഞാനമാനന്ദം\nനീ തന്നെ വര്‍ത്തമാനവും\nഭൂതവും ഭാവിയും വേറ-\nല്ലോതുംമൊഴിയുമോര്‍ക്കില്‍ നീ."
+     "ml": "നീ സത്യം ജ്ഞാനമാനന്ദം\nനീ തന്നെ വര്‍ത്തമാനവും\nഭൂതവും ഭാവിയും വേറ-\nല്ലോതുംമൊഴിയുമോര്‍ക്കില്‍ നീ.",
+     "en": "You are truth, knowledge and bliss. You are the present; the past and the future are not other than You, and the words we speak, on reflection, are You too.",
+     "commentary": [
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads this verse as naming God as sat-chit-ananda (being, consciousness, bliss) and explains each of the three terms."
+      }
+     ]
     },
     {
      "n": 8,
-     "ml": "അകവും പുറവും തിങ്ങും\nമഹിമാവാര്‍ന്ന നിന്‍പദം\nപുകഴ്ത്തുന്നൂ ഞങ്ങളങ്ങു\nഭഗവാനേ! ജയിക്കുക."
+     "ml": "അകവും പുറവും തിങ്ങും\nമഹിമാവാര്‍ന്ന നിന്‍പദം\nപുകഴ്ത്തുന്നൂ ഞങ്ങളങ്ങു\nഭഗവാനേ! ജയിക്കുക.",
+     "en": "Your glory fills what is inside and what is outside. We praise it, Lord. May You be victorious."
     },
     {
      "n": 9,
-     "ml": "ജയിക്കുക മഹാദേവ!\nദീനാവനപരായണ!\nജയിക്കുക ചിദാനന്ദ!\nദയാസിന്ധോ! ജയിക്കുക."
+     "ml": "ജയിക്കുക മഹാദേവ!\nദീനാവനപരായണ!\nജയിക്കുക ചിദാനന്ദ!\nദയാസിന്ധോ! ജയിക്കുക.",
+     "en": "Victory to You, great God, who are always ready to protect the afflicted. Victory, consciousness and bliss. Victory, ocean of compassion."
     },
     {
      "n": 10,
-     "ml": "ആഴമേറും നിന്‍മഹസ്സാ-\nമാഴിയില്‍ ഞങ്ങളാകവേ\nആഴണം വാഴണം നിത്യം\nവാഴണം വാഴണം സുഖം."
+     "ml": "ആഴമേറും നിന്‍മഹസ്സാ-\nമാഴിയില്‍ ഞങ്ങളാകവേ\nആഴണം വാഴണം നിത്യം\nവാഴണം വാഴണം സുഖം.",
+     "en": "In the ocean of Your deep radiance, may we all sink and live. May we live always; may we live in happiness.",
+     "commentary": [
+      {
+       "who": "Sreenarayanaguru Open University course book \"Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam\" (B21PH07DC)",
+       "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf",
+       "text": "The course book reads the closing lines as the high point of the prayer: union with the divine, lived as lasting happiness."
+      }
+     ]
     }
    ],
    "status": "draft",
-   "source": "Sivagiri Mutt text, as transcribed on anandham.online/krithis/daiva-dasakam (text updated 2026-09-24)"
+   "source": "Sivagiri Mutt text, as transcribed on anandham.online/krithis/daiva-dasakam (text updated 2026-09-24)",
+   "meaningNote": "The English under each verse is a plain-English reading written for this site. It is not an official translation and has not been reviewed by a Malayalam scholar. The notes under it summarise, in our own words, what the named sources say; please read the sources for the full argument. Verses 2, 8 and 9 have no notes because the sources we could open do not discuss them one by one.",
+   "reading": [
+    {
+     "title": "Daiva Dasakam: The Universal Prayer",
+     "by": "Nitya Chaitanya Yati (translation and commentary), Narayana Gurukula",
+     "url": "https://www.narayanagurukula.org/Pages/Publications/NCY_dasakam.html"
+    },
+    {
+     "title": "Philosophical Reflections in Daiva Dasakam and Atmopadesa Satakam",
+     "by": "Sreenarayanaguru Open University, course book B21PH07DC",
+     "url": "https://d198y4z1gpgoxg.cloudfront.net/uploads/slm/1hI90y7kZJIzgCP5EUVSUuOS7h4aW3auND2ZPxPe.pdf"
+    },
+    {
+     "title": "Daiva Dasakam, in the Advaita Darshanam section",
+     "by": "Kerala Tourism, Sree Narayana Guru pages. It quotes Muni Narayana Prasad’s remark that the Guru’s philosophy is a vision (darshanam) of Advaita, not only a theory of it.",
+     "url": "https://www.keralatourism.org/sreenarayanaguru/vision/advaita-darshanam/daiva-dasakam"
+    },
+    {
+     "title": "An Integrated Science of the Absolute",
+     "by": "Nataraja Guru, on the Darsana Mala; it includes a chapter on Daiva Dasakam. (D. K. Printworld, 2001)",
+     "url": "https://www.wisdomlib.org/shop/books/hindu-philosophy/an-integrated-science-of-the-absolute/doc1193353.html"
+    },
+    {
+     "title": "The Philosophy of Sree Narayana Guru",
+     "by": "Muni Narayana Prasad (2017)",
+     "url": ""
+    }
+   ]
   },
   "darsana-mala": {
    "numbered": true,
