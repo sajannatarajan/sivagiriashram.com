@@ -27,6 +27,27 @@ const lessons = read('lessons.json');
 const library = read('library.json');
 const videoMap = read('videos.json').videos;
 
+/* Verse text lives in content/texts.json and works missing from works.json in
+   content/works-extra.json; both are merged here so works.json stays small. */
+const textMap = read('texts.json').texts;
+for (const x of read('works-extra.json').works) {
+  const i = works.works.findIndex((w) => w.id === x.after);
+  const { after, ...rest } = x;
+  works.works.splice(i < 0 ? works.works.length : i + 1, 0, rest);
+}
+for (const w of works.works) {
+  const t = textMap[w.id];
+  if (!t) continue;
+  const old = Object.fromEntries((w.verses || []).map((v) => [v.n, v]));
+  w.verses = t.verses.map((v) => ({ ...(old[v.n] && old[v.n].translit ? { translit: old[v.n].translit, en: old[v.n].en } : {}), ...v }));
+  w.preface = t.preface || '';
+  w.textStatus = 'draft';
+  w.textSource = t.source;
+  const count = t.verses.length;
+  w.textNote = 'Transcribed from the Sivagiri Mutt text as published on anandham.online, keeping its spellings. It has not been checked against a printed edition here, so treat it as a working copy.'
+    + (t.numbered && w.verseCount && w.verseCount !== count ? ` The catalogue lists ${w.verseCount} verses; this text has ${count}.` : '');
+}
+
 /* ---------- helpers ---------- */
 
 const esc = (s) => String(s == null ? '' : s)
@@ -88,6 +109,11 @@ const copyDir = (from, to) => {
 
 const langLabel = { malayalam: 'Malayalam', sanskrit: 'Sanskrit', tamil: 'Tamil' };
 const langLabelMl = { malayalam: 'മലയാളം', sanskrit: 'സംസ്കൃതം', tamil: 'തമിഴ്' };
+
+/* The source writes chillu letters as consonant + virama + ZWJ; people type the
+   single-character forms, so the search index uses those. */
+const CHILLU = { 'ണ': 'ൺ', 'ന': 'ൻ', 'ര': 'ർ', 'ല': 'ൽ', 'ള': 'ൾ', 'ക': 'ൿ' };
+const chilluNorm = (t) => t.replace(/([ണനരലളക])\u0D4D\u200D/g, (m, c) => CHILLU[c]);
 
 const workUrl = (w) => `/krithis/${w.id}/`;
 const hasText = (w) => w.verses && w.verses.some((v) => v.ml && v.ml.trim());
@@ -405,11 +431,12 @@ This page holds what is known about the work. The verses themselves need transcr
   const verses = filled.map((v) => `
 <article class="verse" data-verse="${v.n}"${v.start != null ? ` data-start="${v.start}"` : ''}${v.end != null ? ` data-end="${v.end}"` : ''}>
 <div class="verse__head">
-<span class="verse__n">${bi('Verse ' + v.n, 'ശ്ലോകം ' + v.n)}</span>
+<span class="verse__n">${v.label ? bi(v.label.en, v.label.ml) : bi('Verse ' + (v.srcN || v.n), 'ശ്ലോകം ' + (v.srcN || v.n))}</span>${v.section ? `<span class="verse__sec" lang="ml">${esc(v.section)}</span>` : ''}
 ${hasAudio(w) && v.start != null ? `<button class="iconbtn" type="button" data-play-verse aria-label="Play verse ${v.n}">
 <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>` : ''}
 </div>
-<div class="verse__ml" lang="ml">${esc(v.ml)}</div>
+<div class="verse__ml${v.ml.length > 700 ? ' verse__ml--long' : ''}" lang="ml">${esc(v.ml)}</div>
+${v.note ? `<p class="verse__note" lang="ml">${esc(v.note)}</p>` : ''}
 ${v.translit ? `<div class="verse__translit">${esc(v.translit)}</div>` : ''}
 ${v.en ? `<div class="verse__en">${esc(v.en)}</div>` : ''}
 </article>`).join('\n')
@@ -468,6 +495,7 @@ ${videoBlock(w)}
 <div class="split">
 <div class="split__main">
 ${statusNotice}
+${w.preface ? `<p class="verse__note verse__note--top" lang="ml">${esc(w.preface)}</p>` : ''}
 ${verses || ''}
 ${(!verses && w.textStatus === 'none') ? '' : ''}
 </div>
@@ -821,7 +849,7 @@ function buildSearchIndex() {
       titleMl: w.titleMl,
       translit: w.titleTranslit || '',
       summary: w.summaryEn,
-      text: (w.verses || []).map((v) => [v.ml, v.translit, v.en].filter(Boolean).join(' ')).join(' ').slice(0, 4000),
+      text: chilluNorm((w.verses || []).map((v) => [v.ml, v.translit, v.en].filter(Boolean).join(' ')).join(' ')).slice(0, 6000),
       url: workUrl(w)
     });
   }
