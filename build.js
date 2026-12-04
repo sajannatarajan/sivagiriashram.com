@@ -158,7 +158,6 @@ ${vs.map((v) => `<div class="vid" data-id="${esc(v.id)}">
 <p class="vid__cap">${v.k === 'c' ? 'Commentary' : 'Video'}</p>
 </div>`).join('\n')}
 </div>
-<p class="small muted" style="margin-top:12px">Videos are from the Gurudeva Kudumbam YouTube channel and play from YouTube. They were matched to this work by title, so check that each one is the right piece.</p>
 </section>`;
 }
 
