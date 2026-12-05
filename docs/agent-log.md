@@ -13,3 +13,15 @@
 **Sources checked**: none (JOB 2 skipped this run).
 
 **Design ideas considered**: none.
+
+## 2026-12-06
+**Published**
+- English meanings (draft, with meaningNote) for chidambara-ashtakam (8), bhadrakali-ashtakam (9), devi-pranama-devyashtakam (8): 25 verses. Malayalam and transliteration verified unchanged. No commentary added (no readable source found). Several verses, esp. most of devi-pranama-devyashtakam (rhyming epithet strings), are marked "sense uncertain".
+
+**Backlog remaining**: 762 verses without "en" (excluding long prose works). Next: devi-stavam, mannanthala-devi-stavam, janani-navaratna-manjari, shanmukha-dasakam, shanmathura-stavam, navamanjari.
+
+**Proposed but not published**: scholar review of the "uncertain" verses above.
+
+**Sources checked**: none (JOB 2 skipped).
+
+**Design ideas considered**: none.
